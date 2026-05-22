@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Movie Timeline</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Movie Timeline</h1>
+    <div class="stats">
+      <span class="stat">Score: <strong id="score">0</strong></span>
+      <span class="stat">Timeline: <strong id="kept">0</strong>/10</span>
+      <span class="stat">Round: <strong id="round">0</strong></span>
+      <button id="restart" class="ghost">Restart</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="game" class="hidden">
+      <div class="card-area">
+        <div class="poster-wrap">
+          <img id="poster" alt="Movie poster" />
+          <div id="reveal-overlay" class="reveal-overlay hidden">
+            <div id="reveal-title"></div>
+            <div id="reveal-year" class="hidden"></div>
+          </div>
+        </div>
+        <div class="prompt">
+          <h2 id="prompt-title">Which movie is this?</h2>
+          <div class="choices" id="choices"></div>
+          <div class="actions" id="actions">
+            <button id="cast-hint-btn" class="ghost" title="Show top cast, costs 1 point">
+              Cast (–1 pt)
+            </button>
+            <button id="hint-btn" class="ghost" title="Reveal the plot summary, costs 3 points">
+              Plot (–3 pts)
+            </button>
+          </div>
+          <div class="feedback" id="feedback"></div>
+          <div class="hint-box hidden" id="hint-box"></div>
+        </div>
+      </div>
+
+      <section class="timeline-section">
+        <h2>Your timeline <span class="hint" id="timeline-hint"></span></h2>
+        <div class="timeline" id="timeline"></div>
+      </section>
+    </section>
+
+    <!-- Start screen / genre picker -->
+    <section id="setup" class="setup">
+      <h2>Release year</h2>
+      <p class="muted">
+        Drag the two handles to limit the years included in the pool.
+      </p>
+      <div class="year-slider">
+        <div class="year-labels">
+          <span id="year-min-label">—</span>
+          <span id="year-max-label">—</span>
+        </div>
+        <div class="year-track-wrap">
+          <div class="year-track"></div>
+          <div class="year-range" id="year-range"></div>
+          <input type="range" id="year-min" />
+          <input type="range" id="year-max" />
+        </div>
+      </div>
+
+      <h2 style="margin-top: 24px;">Pick genres</h2>
+      <p class="muted">
+        Movies must match <strong>at least one</strong> selected genre.
+        Pick none to play with the full 1000 movies.
+      </p>
+      <div class="genre-grid" id="genre-grid"></div>
+
+      <label class="il-toggle" id="il-toggle-wrap">
+        <input type="checkbox" id="il-only" />
+        <span>Israeli movies only</span>
+        <span class="muted" id="il-count"></span>
+      </label>
+
+      <div class="setup-meta">
+        <span id="pool-count" class="muted">—</span>
+        <div class="setup-buttons">
+          <button id="select-all" class="ghost">All</button>
+          <button id="select-none" class="ghost">None</button>
+          <button id="start-btn">Start game</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-body">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button id="modal-action">Play again</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
